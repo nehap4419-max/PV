@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prashant, CP at 7 PM? 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Custom Valentine Hearts Background Image */
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('image.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+            filter: brightness(0.6) contrast(1.1);
+        }
+
+        /* Romantic overlay for better text readability */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                rgba(255,107,157,0.8) 0%, 
+                rgba(196,69,105,0.7) 50%,
+                rgba(255,182,193,0.9) 100%);
+            z-index: 2;
+        }
+
+        .bg-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: clamp(1em, 3vw, 2em);
+            color: rgba(255,255,255,0.9);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .venue-info {
+            background: rgba(255,255,255,0.95);
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            margin-bottom: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            font-weight: 600;
+            color: #d63384;
+            font-size: 1.3rem;
+            border: 3px solid rgba(255,255,255,0.8);
+        }
+
+        .love-letter {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.2rem, 8vw, 5.5rem);
+            background: rgba(255,255,255,0.97);
+            padding: 2.5rem 3.5rem;
+            border-radius: 35px;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.25),
+                0 0 0 1px rgba(255,255,255,0.8) inset,
+                inset 0 5px 20px rgba(255,255,255,0.4);
+            margin-bottom: 2rem;
+            color: #c44569;
+            position: relative;
+            transform: perspective(1000px) rotateX(12deg);
+            animation: letterFloat 4s ease-in-out infinite;
+            max-width: 90%;
+            line-height: 1.2;
+        }
+
+        @keyframes letterFloat {
+            0%, 100% { transform: perspective(1000px) rotateX(12deg) translateY(0px); }
+            50% { transform: perspective(1000px) rotateX(12deg) translateY(-12px); }
+        }
+
+        .love-letter::before {
+            content: '💌';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-12px); }
+            60% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 3rem;
+            perspective: 1000px;
+        }
+
+        button {
+            padding: 1.4rem 3rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff6b9d, #ff8e8e, #ff6b9d);
+            color: white;
+            width: 180px;
+            border: 3px solid rgba(255,255,255,0.6);
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-10px) scale(1.08) rotateX(25deg);
+            box-shadow: 0 30px 60px rgba(255,107,157,0.5);
+        }
+
+        #noBtn {
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe, #81ecec);
+            color: white;
+            width: 180px;
+            animation: naughtyShake 0.6s infinite alternate;
+            border: 3px solid rgba(255,255,255,0.4);
+        }
+
+        @keyframes naughtyShake {
+            0% { transform: rotate(-3deg) translateX(-2px); }
+            100% { transform: rotate(3deg) translateX(2px); }
+        }
+
+        #noBtn:hover {
+            animation: none !important;
+        }
+
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,107,157,0.95), rgba(255,182,193,0.95));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            animation: celebrationPulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes celebrationPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .celebration h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3.5rem, 14vw, 9rem);
+            color: #e91e63;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.4);
+            margin-bottom: 1.5rem;
+            animation: textGlow 2s ease-in-out infinite alternate;
+            line-height: 1.1;
+        }
+
+        .celebration .venue-confirm {
+            background: rgba(255,255,255,0.95);
+            padding: 1.5rem 3rem;
+            border-radius: 30px;
+            font-size: 1.8rem;
+            color: #d63384;
+            font-weight: 700;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 4px solid rgba(255,255,255,0.8);
+        }
+
+        @keyframes textGlow {
+            from { text-shadow: 4px 4px 8px rgba(0,0,0,0.4), 0 0 30px #ff69b4; }
+            to { text-shadow: 4px 4px 8px rgba(0,0,0,0.4), 0 0 50px #ff1493, 0 0 80px #ff69b4; }
+        }
+
+        @media (max-width: 768px) {
+            .buttons {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            button {
+                width: 220px;
+            }
+            .venue-info {
+                font-size: 1.1rem;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Beautiful Valentine Hearts Background -->
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+    <div class="bg-hearts" id="bgHearts"></div>
+    
+    <div class="container">
+        <!-- Venue Information -->
+        <div class="venue-info">📍 CP at 7 PM Tomorrow 💕</div>
+        
+        <div class="love-letter">
+            Prashant,<br>will you be my Valentine?
+        </div>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes! 😍💖</button>
+            <button id="noBtn">No Way! 🙈</button>
+        </div>
+    </div>
+
+    <script>
+        // Continuous floating hearts over your beautiful background
+        function createFloatingHeart() {
+            const hearts = ['💖', '💕', '💗', '💝', '🌹', '✨', '🌸'];
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4.5) + 's';
+            document.getElementById('bgHearts').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createFloatingHeart, 700);
+
+        // Super smart No button escape logic
+        const noBtn = document.getElementById('noBtn');
+        let escapeCount = 0;
+
+        noBtn.addEventListener('mouseenter', function(e) {
+            escapeCount++;
+            const rect = noBtn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+            
+            // Physics-based escape from cursor
+            const angle = Math.atan2(btnCenterY - e.clientY, btnCenterX - e.clientX);
+            const escapeDistance = 180 + escapeCount * 20;
+            const newX = e.clientX + Math.cos(angle) * escapeDistance;
+            const newY = e.clientY + Math.sin(angle) * escapeDistance;
+            
+            // Screen boundaries
+            const maxX = window.innerWidth - rect.width - 20;
+            const maxY = window.innerHeight - rect.height - 20;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.max(20, Math.min(newX, maxX)) + 'px';
+            noBtn.style.top = Math.max(20, Math.min(newY, maxY)) + 'px';
+            noBtn.style.transition = `all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)`;
+            
+            if (escapeCount > 7) {
+                noBtn.style.background = 'linear-gradient(45deg, #ff4757, #ff6b81)';
+                noBtn.textContent = 'You can\'t catch me! 😜';
+            }
+        });
+
+        // Epic Yes celebration with venue confirmation
+        document.getElementById('yesBtn').addEventListener('click', function() {
+            document.body.innerHTML = `
+                <div class="celebration">
+                    <h1>Prashant said YES! 🎉💖</h1>
+                    <div class="venue-confirm">
+                        📍 Connaught Place (CP)<br>
+                        ⏰ 7 PM Tomorrow<br>
+                        💕 Date Confirmed! 😍
+                    </div>
+                </div>
+                <div class="bg-hearts" id="celebrationHearts"></div>
+            `;
+            
+            // Fireworks celebration
+            const heartsContainer = document.getElementById('celebrationHearts');
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = ['💖', '💕', '✨', '⭐'][Math.floor(Math.random() * 4)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    heartsContainer.appendChild(heart);
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 30);
+            }
+        });
+
+        // Safety net for No button
+        setInterval(() => {
+            const rect = noBtn.getBoundingClientRect();
+            if (rect.right > window.innerWidth * 0.98 || rect.bottom > window.innerHeight * 0.98) {
+                noBtn.style.left = 'calc(50% - 90px)';
+                noBtn.style.top = '65%';
+                noBtn.style.transform = 'rotate(0deg) scale(1)';
+            }
+        }, 1200);
+    </script>
+</body>
+</html>
